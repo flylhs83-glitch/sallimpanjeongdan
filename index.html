@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1B17">
+<title>살림판정단 | 매일 쓰는 살림템, 15초 판정</title>
+<meta name="description" content="매일 쓰는 살림템, 15초로 사도 되는지 판정합니다. 직접 사서 써본 살림템만 사도 됨 / 말아야 함으로 정리한 공식 링크 모음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="살림판정단 | 매일 쓰는 살림템, 15초 판정">
+<meta property="og:description" content="직접 사서 써본 살림템만 사도 됨 / 말아야 함으로 판정합니다.">
+<meta property="og:url" content="https://flylhs83-glitch.github.io/sallimpanjeongdan/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E9F6E'/%3E%3Cpath d='M18 33.5l9.5 9.5L47 23' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#111815;
+    --ink-soft:#3D4A45;
+    --muted:#74807B;
+    --line:#E4E8E6;
+    --bg:#F4F6F5;
+    --card:#FFFFFF;
+    --good:#0E9F6E;
+    --good-soft:#E8F7F0;
+    --naver:#03C75A;
+    --naver-deep:#00A94A;
+    --radius:18px;
+    --max:480px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 18px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 헤더 ── */
+  .hero{
+    margin:0 -18px 22px;
+    padding:calc(30px + env(safe-area-inset-top)) 22px 26px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, #E9FBF3 0%, rgba(233,251,243,0) 62%),
+      linear-gradient(180deg,#FFFFFF 0%,#F7FAF8 100%);
+    border-bottom:1px solid var(--line);
+    border-radius:0 0 26px 26px;
+  }
+  .brand{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+  .brand-mark{
+    width:32px;height:32px;border-radius:10px;
+    background:var(--good);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(14,159,110,.28);
+    flex:0 0 auto;
+  }
+  .brand-mark svg{width:19px;height:19px}
+  .brand-name{font-size:17px;font-weight:800;letter-spacing:-.4px}
+  .brand-sub{font-size:11px;font-weight:700;color:var(--good);letter-spacing:.10em;text-transform:uppercase}
+
+  h1{
+    margin:0 0 12px;
+    font-size:25px;
+    line-height:1.36;
+    letter-spacing:-.9px;
+    font-weight:800;
+  }
+  h1 .accent{
+    color:var(--good);
+    background:linear-gradient(transparent 62%, #D5F5E6 62%);
+    padding:0 1px;
+  }
+  .hero-note{
+    margin:0 0 16px;
+    font-size:13.5px;
+    line-height:1.62;
+    color:var(--ink-soft);
+  }
+  .hero-note b{font-weight:700;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .chips li{
+    font-size:11.5px;font-weight:600;color:var(--ink-soft);
+    background:#FFFFFF;border:1px solid var(--line);
+    border-radius:999px;padding:5px 10px;
+  }
+
+  /* ── 섹션 제목 ── */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 12px}
+  .sec-title{font-size:14px;font-weight:800;letter-spacing:-.4px;margin:0}
+  .sec-count{font-size:12px;font-weight:600;color:var(--muted)}
+
+  /* ── 상품 카드 ── */
+  #list{display:flex;flex-direction:column;gap:12px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 16px 14px;
+    box-shadow:0 1px 2px rgba(17,24,21,.03), 0 8px 22px -18px rgba(17,24,21,.5);
+  }
+  .card-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .ep{
+    font-size:11px;font-weight:800;letter-spacing:.06em;
+    color:var(--ink-soft);background:#F1F4F2;border-radius:7px;
+    padding:4px 7px;
+  }
+  .tag-new{
+    font-size:10px;font-weight:800;letter-spacing:.08em;
+    color:#B45309;background:#FEF3C7;border-radius:7px;padding:4px 6px;
+  }
+  .verdict{
+    margin-left:auto;
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:12px;font-weight:800;letter-spacing:-.2px;
+    border-radius:999px;padding:5px 10px 5px 8px;
+  }
+  .verdict svg{width:13px;height:13px;flex:0 0 auto}
+  .verdict-good{color:#0B7A54;background:var(--good-soft)}
+  .verdict-bad{color:#B42318;background:#FEECEB}
+  .name{margin:0 0 6px;font-size:17.5px;font-weight:800;letter-spacing:-.6px;line-height:1.35}
+  .note{
+    margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--muted);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+  .meta li{
+    font-size:12px;font-weight:600;color:var(--ink-soft);
+    background:#F6F8F7;border-radius:8px;padding:5px 8px;
+  }
+  .actions{display:flex;gap:8px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    height:48px;border-radius:12px;
+    font-size:14.5px;font-weight:800;letter-spacing:-.3px;
+    text-decoration:none;border:1px solid transparent;
+    transition:transform .08s ease, filter .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-buy{
+    flex:1.45;
+    color:#fff;
+    background:linear-gradient(180deg,#05CE60 0%, var(--naver) 55%, var(--naver-deep) 100%);
+    box-shadow:0 6px 16px -8px rgba(3,199,90,.85);
+  }
+  .btn-buy svg{width:16px;height:16px}
+  .btn-sub{
+    flex:1;
+    color:var(--ink);
+    background:#fff;
+    border-color:var(--line);
+  }
+  .btn-sub svg{width:15px;height:15px;color:var(--muted)}
+
+  /* ── 안내 ── */
+  .tip{
+    display:flex;gap:8px;
+    margin:16px 2px 0;
+    font-size:12px;line-height:1.6;color:var(--muted);
+  }
+  .tip svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;color:var(--good)}
+
+  /* ── 채널 ── */
+  .channels{margin:26px 0 0}
+  .channels .sec-title{margin:0 2px 10px}
+  .social{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn-social{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    height:52px;border-radius:14px;
+    background:#fff;border:1px solid var(--line);
+    font-size:13.5px;font-weight:700;letter-spacing:-.3px;
+    color:var(--ink);text-decoration:none;
+    transition:transform .08s ease;
+  }
+  .btn-social:active{transform:scale(.98)}
+  .btn-social svg{width:19px;height:19px;flex:0 0 auto}
+  .yt svg{color:#FF0000}
+  .ig svg{color:#C13584}
+
+  /* ── 푸터 ── */
+  footer{margin:26px 0 0}
+  .disclosure{
+    margin:0;padding:14px 15px;
+    background:#FFFFFF;border:1px solid var(--line);border-radius:14px;
+    font-size:11.5px;line-height:1.65;color:var(--muted);
+  }
+  .copy{
+    margin:16px 0 0;text-align:center;
+    font-size:11px;color:#9AA5A0;line-height:1.7;
+  }
+  .copy strong{color:#7C8883;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">살림판정단</div>
+        <div class="brand-sub">Salim Panjeongdan</div>
+      </div>
+    </div>
+
+    <h1>매일 쓰는 살림템,<br><span class="accent">15초</span>로 사도 되는지 판정합니다</h1>
+    <p class="hero-note">직접 사서 써본 것만 올립니다. 결론은 <b>사도 됨</b> 아니면 <b>말아야 함</b>, 둘 중 하나입니다.</p>
+
+    <ul class="chips">
+      <li>네이버 쇼핑커넥트</li>
+      <li>유튜브 · 인스타그램</li>
+      <li>광고 여부 표시</li>
+    </ul>
+  </header>
+
+  <main>
+    <div class="sec-head">
+      <h2 class="sec-title">판정 아카이브</h2>
+      <span class="sec-count" id="count"></span>
+    </div>
+    <div id="list"></div>
+
+    <p class="tip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.6"/></svg>
+      <span>가격과 구성은 판매처 기준이라 바뀔 수 있습니다. 결제 전에 최종 가격을 한 번 더 확인하세요.</span>
+    </p>
+
+    <section class="channels" aria-labelledby="ch-title">
+      <h2 class="sec-title" id="ch-title">영상으로 보기</h2>
+      <div class="social">
+        <a class="btn-social yt" href="https://www.youtube.com/@sallimpanjeongdan" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>
+          <span>유튜브</span>
+        </a>
+        <a class="btn-social ig" href="https://www.instagram.com/sallimpanjeongdan/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+          <span>인스타그램</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclosure">본 페이지 링크는 네이버 쇼핑커넥트 활동의 일환으로 판매 발생 시 수수료를 제공받을 수 있습니다.</p>
+    <p class="copy"><strong>살림판정단</strong> · 매일 쓰는 살림템, 15초 판정<br>© 2026 살림판정단</p>
+  </footer>
+
+</div>
+
+<script src="products.js"></script>
+<script>
+(function () {
+  var GOOD = { label: "사도 됨", cls: "verdict-good", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>' };
+  var BAD  = { label: "말아야 함", cls: "verdict-bad", icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  var items = (window.SALIM_PRODUCTS || []).slice().sort(function (a, b) { return b.ep - a.ep; });
+  var list = document.getElementById("list");
+  var newest = items.length ? items[0].ep : null;
+
+  document.getElementById("count").textContent = items.length ? "총 " + items.length + "건" : "";
+
+  list.innerHTML = items.map(function (p) {
+    var v = p.verdict === "bad" ? BAD : GOOD;
+
+    var meta = [];
+    if (p.price) meta.push(esc(p.price));
+    (p.tags || []).forEach(function (t) { meta.push(esc(t)); });
+
+    var actions = "";
+    if (p.link) {
+      actions += '<a class="btn btn-buy" href="' + esc(p.link) + '" target="_blank" rel="noopener sponsored">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 19.2V8.6A1.8 1.8 0 0 1 5.8 6.8H11"/></svg>' +
+        (p.linkLabel ? esc(p.linkLabel) : "최저가 확인") + '</a>';
+    }
+    if (p.blog) {
+      actions += '<a class="btn btn-sub" href="' + esc(p.blog) + '" target="_blank" rel="noopener">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H16l4 4v10.5A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5Z"/><path d="M8 9h5M8 13h8M8 16.5h5"/></svg>' +
+        (p.blogLabel ? esc(p.blogLabel) : "블로그 후기") + '</a>';
+    }
+
+    var extra = "";
+    if (p.video) {
+      extra = '<a class="btn btn-sub" href="' + esc(p.video) + '" target="_blank" rel="noopener" style="flex:1;margin-top:8px;display:flex;width:100%">영상으로 보기</a>';
+    }
+
+    return '<article class="card">' +
+      '<div class="card-top">' +
+        '<span class="ep">EP.' + pad(p.ep) + '</span>' +
+        (p.ep === newest ? '<span class="tag-new">NEW</span>' : '') +
+        '<span class="verdict ' + v.cls + '">' + v.icon + v.label + '</span>' +
+      '</div>' +
+      '<h3 class="name">' + esc(p.name) + '</h3>' +
+      (meta.length ? '<ul class="meta">' + meta.map(function (m) { return "<li>" + m + "</li>"; }).join("") + '</ul>' : '') +
+      (p.note ? '<p class="note">' + esc(p.note) + '</p>' : '') +
+      '<div class="actions">' + actions + '</div>' + extra +
+    '</article>';
+  }).join("");
+})();
+</script>
+</body>
+</html>
