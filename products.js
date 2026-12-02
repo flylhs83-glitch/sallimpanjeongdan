@@ -17,5 +17,8 @@
      date    : 판정일 YYYY-MM-DD
    ────────────────────────────────────────────────────────────── */
 window.SALIM_PRODUCTS = [
+  { ep: 4, name: "L2 퀵그립 밀대 이지 프로 원터치 탭", verdict: "good", price: "2만 4,900원", tags: ["손 안 대고 장착", "원터치 탭", "청소포 호환"], note: "청소포를 발로 톡 눌러 끼우고 손잡이만 당기면 툭 떨어집니다. 리뷰 2,816건·평점 4.75. 봉 길이 조절이 연결식인 점은 감안하세요.", link: "https://naver.me/5dh8VIMw", blog: "https://blog.naver.com/flylhs0420/224501525437", video: "https://www.youtube.com/shorts/agBWqYCaNMI", date: "2026-12-02" },
+  { ep: 3, name: "1+1 실바트 까리노 인덕션 사각팬 18cm", verdict: "good", price: "4만 9,900원", tags: ["계란말이 사각팬", "1+1 구성", "인덕션 사용가능"], note: "계란말이가 부서지는 건 팬이 둥글어서입니다. 18cm 사각팬 두 개 1+1, 인덕션 사용가능, 국산. 리뷰 51,306건·평점 4.84. 코팅 내구성은 후기가 갈립니다.", link: "https://naver.me/GdTOookzK", blog: "https://blog.naver.com/flylhs0420/224500029910", video: "https://www.youtube.com/shorts/aeed1qRt1FM", date: "2026-12-01" },
+  { ep: 2, name: "듀플렉스 무드등 통세척 가습기 3.5L DP-G50UH", verdict: "good", price: "2만 원대", tags: ["3.5L 대용량", "통세척", "무드등"], note: "하루 한 번 채우면 하루 종일 가는 3.5L. 다이얼 조절에 360도 노즐. 다만 '무음은 아니다'는 후기가 있습니다.", link: "https://naver.me/xXniE1Nv", blog: "https://blog.naver.com/flylhs0420/224498657830", video: "https://www.youtube.com/shorts/9sU4-yNsAW4", date: "2026-11-30" },
   { ep: 1, name: "핏에이블 롱패드 문틀철봉", verdict: "good", price: "3만 원대", tags: ["문 닫고 사용 가능"], note: "문틀에 걸어 쓰는 롱패드 철봉. 좁은 집에서도 문을 닫고 쓸 수 있는지가 이 제품의 관건이었습니다.", link: "https://naver.me/xwoAtHRm", blog: "https://blog.naver.com/flylhs0420/224497286316", video: "", date: "2026-11-29" },
 ];
